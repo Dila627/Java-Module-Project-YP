@@ -8,17 +8,8 @@ public class Main {
 
         for (int i = 1; i <= 3; i++) {
 
-            String name = "";
+            String name = readNonEmptyLine(scanner, "Введите название машины №:" + i + ":");
 
-            while (name.isEmpty()) {
-
-                System.out.println("Введите название машины №:" + i + ":");
-                name = scanner.nextLine().trim();
-
-                if (name.isEmpty()) {
-                    System.out.println("Название не может быть пустым");
-                }
-            }
             int speed;
 
             while (true) {
@@ -29,7 +20,8 @@ public class Main {
 
                     speed = scanner.nextInt();
 
-                    if (speed >= 0 && speed <= 250) {
+
+                    if (speed >= Car.MIN_SPEED && speed <= Car.MAX_SPEED) {
                         scanner.nextLine();
                         break;
                     } else {
@@ -45,17 +37,31 @@ public class Main {
             currentRace.checkNewLead(newCar);
         }
 
-        System.out.println("\nСамая быстрая машина: " + currentRace.leadRacer);
+        System.out.println("\nСамая быстрая машина: " + currentRace.getWinner());
         scanner.close();
 
     }
 
+    private static String readNonEmptyLine(Scanner scanner, String prompt) {
+        String input = "";
+        while (input.isEmpty()) {
+            System.out.println(prompt);
+            input = scanner.nextLine().trim();
+            if (input.isEmpty()) {
+                System.out.println("Название не может быть пустым");
+            }
+        }
+        return input;
+    }
 }
 
 class Car {
+    static final int MIN_SPEED = 0;
+    static final int MAX_SPEED = 250;
 
-    String name;
-    int speed;
+
+    final String name;
+    final int speed;
 
     Car(String name, int speed) {
         this.name = name;
@@ -66,17 +72,20 @@ class Car {
 
 class Race {
 
-    String leadRacer = "";
-    int leadGap = 0;
+    private String leadRacer = "";
+    private int leadGap = 0;
 
     public void checkNewLead(Car car) {
 
         int distance = 24 * car.speed;
-
         if (distance > leadGap) {
             leadRacer = car.name;
             leadGap = distance;
         }
+    }
+
+    public String getWinner() {
+        return leadRacer;
     }
 }
 
